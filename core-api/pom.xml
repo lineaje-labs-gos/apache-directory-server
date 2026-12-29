@@ -1,3 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
 <!--
   Licensed to the Apache Software Foundation (ASF) under one
   or more contributor license agreements.  See the NOTICE file
@@ -16,6 +18,7 @@
   specific language governing permissions and limitations
   under the License.
 -->
+
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
@@ -23,75 +26,102 @@
     <artifactId>apacheds-parent</artifactId>
     <version>2.0.0.AM27</version>
   </parent>
+  
   <artifactId>apacheds-core-api</artifactId>
+  <version>2.0.0.am27-lineaje-01</version>
   <name>ApacheDS Core API</name>
   <packaging>bundle</packaging>
+
   <description>
     Contains interfaces and helper classes that are part of the ApacheDS Core API.
   </description>
+    <properties>
+        <org.apache.directory.api.version>2.1.5</org.apache.directory.api.version>
+        <commons.lang.version>3.13.0</commons.lang.version>
+        <caffeine.version>2.9.3</caffeine.version>
+        <mina.core.version>2.2.3</mina.core.version>
+        <slf4j.api.bundleversion>"$«range;[==,=+)»"</slf4j.api.bundleversion>
+    </properties>
+
+
   <dependencies>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter-api</artifactId>
       <scope>test</scope>
     </dependency>
+
     <dependency>
       <groupId>org.apache.directory.server</groupId>
       <artifactId>apacheds-core-constants</artifactId>
     </dependency>
+    
     <dependency>
       <groupId>org.apache.directory.server</groupId>
       <artifactId>apacheds-i18n</artifactId>
     </dependency>
+    
     <dependency>
       <groupId>org.apache.directory.api</groupId>
       <artifactId>api-i18n</artifactId>
     </dependency>
+    
     <dependency>
       <groupId>org.apache.directory.api</groupId>
       <artifactId>api-asn1-api</artifactId>
     </dependency>
-    <dependency>
-      <groupId>org.apache.directory.api</groupId>
-      <artifactId>api-ldap-client-api</artifactId>
-    </dependency>
+
     <dependency>
       <groupId>org.apache.directory.api</groupId>
       <artifactId>api-ldap-codec-core</artifactId>
     </dependency>
+    
     <dependency>
       <groupId>org.apache.directory.api</groupId>
       <artifactId>api-ldap-extras-aci</artifactId>
     </dependency>
+    
     <dependency>
       <groupId>org.apache.directory.api</groupId>
       <artifactId>api-ldap-extras-util</artifactId>
     </dependency>
+    
     <dependency>
       <groupId>org.apache.directory.api</groupId>
       <artifactId>api-ldap-model</artifactId>
     </dependency>
+    
     <dependency>
       <groupId>org.apache.directory.api</groupId>
       <artifactId>api-ldap-schema-data</artifactId>
     </dependency>
+    
     <dependency>
       <groupId>org.apache.directory.api</groupId>
       <artifactId>api-util</artifactId>
     </dependency>
+
     <dependency>
       <groupId>org.apache.commons</groupId>
       <artifactId>commons-lang3</artifactId>
     </dependency>
+
     <dependency>
       <groupId>org.apache.mina</groupId>
       <artifactId>mina-core</artifactId>
     </dependency>
+
     <dependency>
       <groupId>com.github.ben-manes.caffeine</groupId>
       <artifactId>caffeine</artifactId>
     </dependency>
+    <dependency>
+      <groupId>org.apache.directory.api</groupId>
+      <artifactId>api-ldap-client-api</artifactId>
+      <version>2.1.9</version>
+    </dependency>
   </dependencies>
+
   <build>
     <plugins>
       <plugin>
@@ -124,6 +154,7 @@
           </execution>
         </executions>
       </plugin>
+      
       <plugin>
         <groupId>org.apache.felix</groupId>
         <artifactId>maven-bundle-plugin</artifactId>
@@ -134,23 +165,23 @@
           <instructions>
             <Bundle-SymbolicName>${project.groupId}.core.api</Bundle-SymbolicName>
             <Export-Package>
-                org.apache.directory.server.core.api;version=${project.version},
-                org.apache.directory.server.core.api.administrative;version=${project.version},
-                org.apache.directory.server.core.api.authn.ppolicy;version=${project.version},
-                org.apache.directory.server.core.api.changelog;version=${project.version},
-                org.apache.directory.server.core.api.entry;version=${project.version},
-                org.apache.directory.server.core.api.event;version=${project.version},
-                org.apache.directory.server.core.api.filtering;version=${project.version},
-                org.apache.directory.server.core.api.interceptor;version=${project.version},
-                org.apache.directory.server.core.api.interceptor.context;version=${project.version},
-                org.apache.directory.server.core.api.journal;version=${project.version},
-                org.apache.directory.server.core.api.normalization;version=${project.version},
-                org.apache.directory.server.core.api.partition;version=${project.version},
-                org.apache.directory.server.core.api.schema;version=${project.version},
-                org.apache.directory.server.core.api.schema.registries.synchronizers;version=${project.version},
-                org.apache.directory.server.core.api.sp;version=${project.version},
-                org.apache.directory.server.core.api.sp.java;version=${project.version},
-                org.apache.directory.server.core.api.subtree;version=${project.version}
+                org.apache.directory.server.core.api;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.administrative;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.authn.ppolicy;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.changelog;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.entry;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.event;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.filtering;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.interceptor;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.interceptor.context;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.journal;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.normalization;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.partition;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.schema;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.schema.registries.synchronizers;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.sp;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.sp.java;version=2.0.0.AM27,
+                org.apache.directory.server.core.api.subtree;version=2.0.0.AM27
             </Export-Package>
             <Import-Package>
                 com.github.benmanes.caffeine.cache;bundle-version=${caffeine.version},
@@ -178,8 +209,8 @@
                 org.apache.directory.api.util;version=${org.apache.directory.api.version},
                 org.apache.directory.api.util.exception;version=${org.apache.directory.api.version},
                 org.apache.directory.ldap.client.api;version=${org.apache.directory.api.version},
-                org.apache.directory.server.constants;version=${project.version},
-                org.apache.directory.server.i18n;version=${project.version},
+                org.apache.directory.server.constants;version=2.0.0.AM27,
+                org.apache.directory.server.i18n;version=2.0.0.AM27,
                 org.apache.mina.core.session;version=${mina.core.version},
                 org.slf4j;version=${slf4j.api.bundleversion},
                 javax.naming,
@@ -188,39 +219,8 @@
           </instructions>
         </configuration>
       </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-gpg-plugin</artifactId>
-        <version>3.2.4</version>
-        <executions>
-          <execution>
-            <id>sign-artifacts</id>
-            <phase>verify</phase>
-            <goals>
-              <goal>sign</goal>
-            </goals>
-          </execution>
-        </executions>
-        <configuration>
-          <gpgArguments>
-            <arg>--pinentry-mode</arg>
-            <arg>loopback</arg>
-          </gpgArguments>
-        </configuration>
-      </plugin>
     </plugins>
   </build>
-  <scm>
-    <connection>scm:git:apache-directory-server</connection>
-    <developerConnection>scm:git:apache-directory-server</developerConnection>
-    <url>apache-directory-server</url>
-    <tag>2.0.0.am27-lineaje-01</tag>
-  </scm>
-  <version>2.0.0.am27-lineaje-01</version>
-  <contributors>
-    <contributor>
-      <name>Lineaje DepFixer</name>
-      <email>221268890+Lineaje-DepFixer@users.noreply.github.com</email>
-    </contributor>
-  </contributors>
+
 </project>
+
